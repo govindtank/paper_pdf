@@ -26,10 +26,7 @@ class PaperSpread {
   final bool isDoubleLayout;
 
   /// All non-null 1-based page numbers in this spread.
-  List<int> get pages => <int>[
-    if (leftPage != null) leftPage!,
-    if (rightPage != null) rightPage!,
-  ];
+  List<int> get pages => [leftPage, rightPage].whereType<int>().toList();
 
   /// The primary (first in reading order) 1-based page number for this spread.
   int primaryPage(PaperPdfReadingDirection direction) {

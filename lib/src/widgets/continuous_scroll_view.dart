@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../core/pdf_theme.dart';
 import '../core/pdf_types.dart';
@@ -242,7 +243,7 @@ class ContinuousPdfScrollViewState extends State<ContinuousPdfScrollView> {
             scrollDirection: isVertical ? Axis.vertical : Axis.horizontal,
             reverse: !isVertical && isRtl,
             padding: widget.theme.pagePadding,
-            cacheExtent: mainMax * 1.5,
+            scrollCacheExtent: ScrollCacheExtent.pixels(mainMax * 1.5),
             itemCount: widget.pages.length,
             itemBuilder: (context, index) {
               final info = widget.pages[index];
