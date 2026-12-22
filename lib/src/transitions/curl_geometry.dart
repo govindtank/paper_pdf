@@ -77,6 +77,24 @@ class CurlGeometry {
     final cornerY = isFromBottom ? sheetRect.bottom : sheetRect.top;
     final corner = Offset(cornerX, cornerY);
 
+    // No meaningful drag: sheet stays flat, zero progress, intact sheet.
+    if ((rawDrag - corner).distance < 0.5) {
+      return CurlGeometry(
+        sheetRect: sheetRect,
+        corner: corner,
+        dragPoint: corner,
+        creasePoint: corner,
+        creaseNormal: Offset(isFromRight ? 1 : -1, 0),
+        remainingPolygon: _rectCorners(sheetRect),
+        revealedPolygon: const [],
+        backPolygon: const [],
+        creaseStart: corner,
+        creaseEnd: corner,
+        progress: 0.0,
+        isFromRight: isFromRight,
+      );
+    }
+
     final effectiveHingeX =
         hingeX ?? (isFromRight ? sheetRect.left : sheetRect.right);
     final topHinge = Offset(effectiveHingeX, sheetRect.top);
