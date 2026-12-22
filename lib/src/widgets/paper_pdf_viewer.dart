@@ -840,7 +840,8 @@ class _PaperPdfViewerState extends State<PaperPdfViewer>
     widget.onPageChanged?.call(newPage);
     if (mounted) {
       unawaited(
-        SemanticsService.announce(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
           'Page $newPage of ${_controller.pageCount}',
           Directionality.of(context),
         ),
