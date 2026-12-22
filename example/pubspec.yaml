@@ -1,0 +1,23 @@
+name: paper_pdf_example
+description: Interactive showcase app for the paper_pdf Flutter package.
+publish_to: none
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.35.1"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  paper_pdf:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample_magazine.pdf

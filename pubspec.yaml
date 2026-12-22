@@ -1,0 +1,31 @@
+name: paper_pdf
+description: "A production-grade Flutter PDF viewer with interactive physics-based page curl, 3D book flip, spread layouts, RTL support, search, and deep customization."
+version: 1.0.0
+homepage: https://github.com/govindtank/paper_pdf
+repository: https://github.com/govindtank/paper_pdf
+issue_tracker: https://github.com/govindtank/paper_pdf/issues
+
+topics:
+  - pdf
+  - pdf-viewer
+  - page-flip
+  - flipbook
+  - ebook
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.35.1"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.16.0
+  pdfrx: ^2.2.24
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
