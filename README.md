@@ -1,94 +1,107 @@
-# paper_pdf
+<div align="center">
 
-<p align="center">
-  <a href="https://pub.dev/packages/paper_pdf"><img src="https://img.shields.io/pub/v/paper_pdf.svg?style=flat-square&color=00E676" alt="Pub Version"></a>
-  <a href="https://pub.dev/packages/paper_pdf/score"><img src="https://img.shields.io/pub/points/paper_pdf?style=flat-square&color=00B0FF" alt="Pub Points"></a>
-  <a href="https://github.com/govindtank/paper_pdf"><img src="https://img.shields.io/badge/platform-android%20%7C%20ios%20%7C%20web%20%7C%20macos%20%7C%20windows%20%7C%20linux-blue?style=flat-square" alt="Platform"></a>
-  <a href="https://github.com/govindtank/paper_pdf/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License"></a>
-  <a href="https://buymeacoffee.com/govindtanko"><img src="https://img.shields.io/badge/Donate-Buy%20Me%20A%20Coffee-yellow.svg?style=flat-square&logo=buymeacoffee" alt="Buy Me A Coffee"></a>
-  <a href="https://github.com/sponsors/govindtank"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa.svg?style=flat-square&logo=githubsponsors" alt="GitHub Sponsors"></a>
-</p>
+# 📄 paper_pdf
 
-A production-grade, highly customizable **Flutter PDF viewer** featuring interactive **physics-based page curl**, **3D spine-hinged book flip**, slide/fade/scroll modes, adaptive double-page spreads, **LTR & RTL reading directions**, full-text search, Table of Contents outline, bookmarks, links, reading color filters, and **ref-counted memory safety**.
+**A modern, physics-driven Flutter PDF viewer with realistic page curl, 3D book flip, adaptive spreads, RTL support, and zero-crash memory safety.**
 
-Built on top of [`pdfrx`](https://pub.dev/packages/pdfrx) (**PDFium**) behind an abstract `PdfDocumentAdapter`, giving fast, consistent rendering across **Android, iOS, macOS, Windows, Linux, and Web (WASM)** — while keeping the transition, layout, caching, and UI layers pure Dart/Flutter and fully testable without native binaries.
+[![pub package](https://img.shields.io/pub/v/paper_pdf.svg?color=4C6EF5&style=flat-square)](https://pub.dev/packages/paper_pdf)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20on%20Web-00B4D8?style=flat-square&logo=googlechrome&logoColor=white)](https://govindtank.github.io/paper_pdf/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2EC4B6.svg?style=flat-square)](https://github.com/govindtank/paper_pdf/blob/main/LICENSE)
+[![Platforms](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Web-5C6BC0?style=flat-square)](https://pub.dev/packages/paper_pdf)
+[![GitHub Stars](https://img.shields.io/github/stars/govindtank/paper_pdf?style=flat-square&color=FFB703)](https://github.com/govindtank/paper_pdf/stargazers)
 
----
+[**🚀 Live Demo**](https://govindtank.github.io/paper_pdf/) · [**✨ Features**](#-highlights) · [**📦 Quick Start**](#-quick-start) · [**🎨 Customization**](#-customization) · [**🌐 Web & CORS**](https://github.com/govindtank/paper_pdf/blob/main/doc/web_cors_and_wasm.md)
 
-## Why `paper_pdf`?
-
-Most PDF flipbook packages stop at a single visual effect and struggle in production apps with disposed-image crashes, gesture conflicts, huge memory usage, or locked-down toolbars. `paper_pdf` is engineered around reliability and flexibility:
-
-- **Zero-crash memory pipeline:** Byte-budgeted, **reference-counted LRU bitmap cache** (`PdfPageCache`) defers `ui.Image.dispose()` until every active curl/flip painter releases its frame — eliminating mid-animation disposed-image crashes on large PDFs.
-- **Dual-tier progressive rendering & cancellation:** Instant low-res thumbnails during fast flinging cross-fade to crisp DPR-aware renders. `PdfRenderScheduler` enforces concurrency limits, deduplicates jobs, and cancels stale off-screen work automatically.
-- **Real physical book turns:** Double-spread curl and 3D flip modes map the **actual opposite page** onto the reverse/underside of the turning leaf — not just a mirrored blur.
-- **Pure `Canvas` / `ui.Image` animations:** Avoids fragile `RepaintBoundary` widget snapshots during curl frames for smooth 60/120 FPS performance.
-- **Headless-first or plug-and-play:** Use the built-in Material 3 HUD (toolbar, filmstrip thumbnails, outline/bookmarks drawer, search bar, live settings sheet) **or** pass `showDefaultControls: false` and build your own UI with `PaperPdfController`.
-- **Zero dependency bloat:** Only `flutter`, `meta`, and `pdfrx`. External link launching, sound effects, and bookmark persistence use clean callbacks/adapters.
+</div>
 
 ---
 
-## Feature Matrix
+## 🎬 Live Preview
 
-### Page-Flipping & Transition Modes (`PaperPdfAnimationMode`)
+> Try it directly in your browser: **[govindtank.github.io/paper_pdf](https://govindtank.github.io/paper_pdf/)** *(interactive Flutter Web build with bundled multi-page magazine PDF)*.
 
-| Mode | Description | Best For |
-| :--- | :--- | :--- |
-| `pageCurl` *(default)* | Interactive corner/edge drag cylinder curl with dynamic crease shadows, specular paper sheen, underside rendering, and velocity-aware spring snap. | Books, magazines, brochures, catalogs |
-| `bookFlip3D` | 3D perspective leaf rotation around the center spine with front/back face swap at 90° and dynamic ambient lighting. | Flipbooks, lookbooks, portfolios |
-| `slide` | Smooth horizontal or vertical carousel with momentum snapping. | Reports, slide decks |
-| `fade` | Editorial cross-fade dissolve with subtle scale settle. | Minimal readers |
-| `continuousScroll` | Classic seamless vertical or horizontal reader handling mixed page sizes. | Long technical docs, contracts |
-| `none` | Instant page switch (also applied automatically for system reduced-motion). | Accessibility & maximum speed |
-| Custom | Supply `transitionBuilder` driven by normalized turn progress `0.0 → 1.0`. | Branded transitions |
-
-### Layout, Input & Reading Experience
-- **Adaptive layouts:** `single`, `doubleSpread`, and `auto` (responsive breakpoint preserving current page).
-- **Solo cover page:** `coverPageSingle` displays page 1 alone in spread mode like a real book.
-- **LTR & RTL reading directions:** Mirrors spine side, curl drag origins, tap zones, arrow keys, spread pairing, and progress slider (ideal for Arabic, Hebrew, Persian, and manga).
-- **Mixed page sizes & rotations:** Aspect-preserving slot calculation for portrait + landscape spreads.
-- **Visual reading filters:** `normal`, `sepia`, `warmNight`, `darkInvert`, `grayscale`, `highContrast`, plus arbitrary `ColorFilter`.
-- **Book realism (`PaperFlipStyle`):** Stacked page edges (`showPageEdges`), hardcover boards (`hardCover`), dynamic spine shadow, fold gloss, corner peek hint on desktop/web hover, reverse ink bleed.
-- **Interactive capabilities:** Full-text search with bounding-box highlights, hierarchical Table of Contents (Outline), internal & external clickable PDF links, lazy filmstrip thumbnail scrubber, reactive bookmarks with JSON persistence hooks, password-protected PDF prompts, typed error recovery & retry.
-- **Zoom & desktop ergonomics:** Pinch-to-zoom, double-tap zoom toggle, `Ctrl/Cmd + scroll` zoom, mouse-wheel page turning, RTL-aware keyboard shortcuts (`ArrowLeft`/`ArrowRight`, `PageUp`/`PageDown`, `Home`/`End`, `Ctrl/Cmd+F`, `Esc`).
-- **Accessibility:** Semantic labels, screen-reader page announcements, and automatic reduced-motion fallback (`respectReducedMotion`).
+<div align="center">
+  <table>
+    <tr>
+      <th align="center">Interactive Page Curl</th>
+      <th align="center">Mid-Fold Shading & Sheen</th>
+      <th align="center">Live Reading Studio</th>
+      <th align="center">Dark Invert & Thumbnails</th>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/demo.gif" width="200" alt="Interactive page curl demo animation" />
+      </td>
+      <td align="center">
+        <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/page_curl_mid.png" width="200" alt="Mid-curl fold geometry and specular paper sheen" />
+      </td>
+      <td align="center">
+        <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/settings_sheet.png" width="200" alt="Live Reading Experience settings sheet" />
+      </td>
+      <td align="center">
+        <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/dark_thumbnails.png" width="200" alt="Dark Invert reading filter with thumbnail strip" />
+      </td>
+    </tr>
+  </table>
+  <sub>Captured on a physical Pixel 2 XL (Android 11) running the included <code>example/</code> showcase app.</sub>
+</div>
 
 ---
 
-## Platform Support & Requirements
+## ✨ Highlights
 
-`paper_pdf` supports all 6 Flutter platforms via `pdfrx`:
+Built on [`pdfrx`](https://pub.dev/packages/pdfrx) (**PDFium**) behind an abstract `PdfDocumentAdapter`, `paper_pdf` combines smooth book-grade animations with production engineering that fixes the common pitfalls of existing flipbook packages:
 
-| Platform | Minimum Requirement |
+| Capability | What makes `paper_pdf` different |
 | :--- | :--- |
-| **Flutter / Dart** | Flutter `>=3.35.1`, Dart `>=3.9.0 <4.0.0` |
-| **Android** | Android API 21+ (standard Flutter requirement) |
-| **iOS** | iOS 15+ (`pdfrx` / PDFium requirement) |
-| **macOS** | macOS 12+ (`pdfrx` / PDFium requirement) |
-| **Windows** | Windows 10+ |
-| **Linux** | Desktop Linux (x64 / arm64) |
-| **Web** | Modern browsers with WebAssembly (WASM) — see [Web WASM & CORS setup](https://github.com/govindtank/paper_pdf/blob/main/doc/web_cors_and_wasm.md) |
+| **Physics Page Curl & 3D Flip** | Real-time bisector fold geometry painted directly on `Canvas`/`ui.Image` — never fragile widget snapshots — with dynamic crease shadows, specular sheen, and **true opposite-page mapping** on double-spread turns. |
+| **Zero-Crash Memory Safety** | Byte-budgeted, **reference-counted LRU bitmap cache** (`PdfPageCache`) defers `ui.Image.dispose()` until active animations finish painting, eliminating mid-flip disposed-image crashes on large PDFs. |
+| **Progressive Rendering** | Dual-tier pipeline renders instant low-res thumbnails while flinging and cross-fades to crisp DPR-aware pages, canceling stale off-screen jobs automatically. |
+| **Headless or Plug-and-Play** | Ship fast with the polished Material 3 HUD (toolbar, thumbnail scrubber, TOC drawer, search bar, settings sheet) **or** pass `showDefaultControls: false` and plug in your own UI. |
+| **Adaptive & Global-Ready** | Single, Double Spread, and responsive Auto layouts with `coverPageSingle`, mixed aspect ratios, and full **LTR / RTL** mirroring (Arabic, Hebrew, Persian, manga). |
+| **Zero Dependency Bloat** | Only `flutter`, `meta`, and `pdfrx`. Link opening, sound effects, and bookmark persistence use clean callbacks/adapters. |
 
 ---
 
-## Installation
+## 🎞️ Transition Modes
+
+| Mode | Visual Feel | Best For |
+| :--- | :--- | :--- |
+| `pageCurl` *(default)* | Interactive corner/edge cylinder curl with shadows, paper gloss & spring settle | Books, magazines, catalogs |
+| `bookFlip3D` | 3D perspective leaf rotation around the spine with front/back face swap | Lookbooks, portfolios |
+| `slide` | Smooth horizontal or vertical carousel with momentum snapping | Presentations, reports |
+| `fade` | Editorial cross-fade dissolve with subtle scale settle | Minimal readers |
+| `continuousScroll` | Classic seamless scroll view supporting mixed page sizes | Technical manuals, contracts |
+| `none` | Instant switch (auto-used when system reduced-motion is enabled) | Accessibility & speed |
+| *Custom* | `transitionBuilder` driven by normalized turn progress `0.0 → 1.0` | Branded transitions |
+
+---
+
+## 📦 Installation
 
 ```yaml
 dependencies:
   paper_pdf: ^1.0.0
 ```
 
-Then run:
-
 ```bash
 flutter pub get
 ```
 
+### Platform Requirements
+
+| Platform | Minimum Version | Notes |
+| :--- | :--- | :--- |
+| **Flutter / Dart** | Flutter `>=3.35.1` · Dart `>=3.9.0 <4.0.0` | Pure Dart/Flutter UI layer |
+| **Android** | API 21+ | Standard Flutter setup |
+| **iOS** | iOS 15+ | Required by `pdfrx` / PDFium |
+| **macOS** | macOS 12+ | Required by `pdfrx` / PDFium |
+| **Windows / Linux** | Windows 10+ / Modern Linux | Desktop x64 & arm64 |
+| **Web** | Modern browsers (WASM) | See [Web WASM & CORS Guide](https://github.com/govindtank/paper_pdf/blob/main/doc/web_cors_and_wasm.md) |
+
 ---
 
-## Quick Start
-
-### 1. Asset PDF (Out-of-the-Box Material 3 Reader)
+## 🚀 Quick Start
 
 ```dart
 import 'package:flutter/material.dart';
@@ -102,49 +115,37 @@ class BookReaderPage extends StatelessWidget {
     return Scaffold(
       body: PaperPdfViewer.asset(
         'assets/sample_magazine.pdf',
-        toolbarConfig: const PaperPdfToolbarConfig(
-          title: 'My Magazine',
-        ),
-        onExternalLinkTap: (uri) {
-          // Open using url_launcher or your preferred handler.
-          debugPrint('Link tapped: $uri');
-        },
+        toolbarConfig: const PaperPdfToolbarConfig(title: 'My Magazine'),
+        onExternalLinkTap: (uri) => debugPrint('Link tapped: $uri'),
       ),
     );
   }
 }
 ```
 
-### 2. Network PDF with Web CORS Proxy Support
+### Supported Sources
 
 ```dart
+// Remote URL (with optional headers & Web CORS proxy)
 PaperPdfViewer.network(
   'https://example.com/catalog.pdf',
   headers: const {'Authorization': 'Bearer <token>'},
-  // Optional proxy for browsers blocking cross-origin PDF fetches:
   corsProxyUrl: 'https://your-cors-proxy.example.com/?url={url}',
 );
-```
 
-### 3. Local File or In-Memory Bytes
-
-```dart
 // Local file (Android, iOS, macOS, Windows, Linux)
-PaperPdfViewer(
-  source: PaperPdfSource.file('/path/to/document.pdf'),
-);
+PaperPdfViewer(source: PaperPdfSource.file('/path/to/book.pdf'));
 
-// In-memory bytes (works on ALL platforms including Web)
-PaperPdfViewer(
-  source: PaperPdfSource.bytes(pdfUint8List, cacheKey: 'invoice-42'),
-);
+// In-memory bytes (all platforms including Web)
+PaperPdfViewer(source: PaperPdfSource.bytes(bytes, cacheKey: 'doc-1'));
 ```
 
 ---
 
-## Customization Guide
+## 🎨 Customization
 
-### Controlling Modes & Reading Settings Programmatically
+<details>
+<summary><b>1. Imperative Controller (animations, spreads, RTL, filters, search, bookmarks)</b></summary>
 
 ```dart
 final controller = PaperPdfController(
@@ -155,32 +156,35 @@ final controller = PaperPdfController(
   initialCoverPageSingle: true,
 );
 
-// Change at runtime with instant live updates:
+// Live runtime switches
 controller.setAnimationMode(PaperPdfAnimationMode.bookFlip3D);
 controller.setLayoutMode(PaperPdfLayoutMode.doubleSpread);
 controller.setReadingDirection(PaperPdfReadingDirection.rtl);
 controller.setColorFilterPreset(PaperPdfColorFilterPreset.darkInvert);
 
-// Navigation & zoom:
+// Navigation & zoom
 controller.animateToPage(4);
 controller.nextPage();
 controller.setZoom(2.0);
 controller.resetZoom();
 
-// Search:
+// Full-text search
 controller.searchController.search('chapter');
 controller.searchController.nextMatch();
 
-// Bookmarks (with optional persistence hook):
+// Reactive bookmarks with JSON persistence hook
 final bookmarks = PaperBookmarkStore(
   onChanged: (items) {
     final json = items.map((b) => b.toJson()).toList();
-    // Save json to SharedPreferences / Hive / backend
+    // Persist json with SharedPreferences / Hive / backend
   },
 );
 ```
 
-### Styling Paper Physics, Hardcover & Dark Studio Theme
+</details>
+
+<details>
+<summary><b>2. Paper Physics, Hardcover & Dark Studio Theme</b></summary>
 
 ```dart
 PaperPdfViewer(
@@ -201,13 +205,15 @@ PaperPdfViewer(
       backsideOpacity: 0.14,
     ),
   ),
-  // Zero-bloat sound / analytics hooks:
   onCornerGrab: () => playPaperRustleSound(),
   onFlipComplete: (page) => analytics.logPageView(page),
 );
 ```
 
-### Headless Mode (Custom Toolbar & Overlays)
+</details>
+
+<details>
+<summary><b>3. Headless Mode (Bring Your Own UI & Watermarks)</b></summary>
 
 ```dart
 PaperPdfViewer(
@@ -216,24 +222,18 @@ PaperPdfViewer(
   showDefaultControls: false,
   toolbarBuilder: (context, ctrl) => ListenableBuilder(
     listenable: ctrl,
-    builder: (_, __) => SafeArea(
+    builder: (_, _) => SafeArea(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          IconButton(
-            onPressed: ctrl.previousPage,
-            icon: const Icon(Icons.arrow_back),
-          ),
-          Text('Page ${ctrl.currentPage} of ${ctrl.pageCount}'),
-          IconButton(
-            onPressed: ctrl.nextPage,
-            icon: const Icon(Icons.arrow_forward),
-          ),
+          IconButton(onPressed: ctrl.previousPage, icon: const Icon(Icons.arrow_back)),
+          Text('${ctrl.currentPage} / ${ctrl.pageCount}'),
+          IconButton(onPressed: ctrl.nextPage, icon: const Icon(Icons.arrow_forward)),
         ],
       ),
     ),
   ),
-  pageOverlayBuilder: (context, pageNumber, pageSize) => IgnorePointer(
+  pageOverlayBuilder: (context, pageNumber, _) => IgnorePointer(
     child: Center(
       child: Opacity(
         opacity: 0.08,
@@ -244,34 +244,36 @@ PaperPdfViewer(
 );
 ```
 
-### Custom Page Transition Builder
+</details>
+
+<details>
+<summary><b>4. Custom Page Transition Builder</b></summary>
 
 ```dart
 PaperPdfViewer(
   source: const PaperPdfSource.asset('assets/book.pdf'),
-  transitionBuilder: (context, t) {
-    return Stack(
-      children: [
-        t.currentSpreadWidget,
-        Transform.scale(
-          scale: 0.85 + 0.15 * t.progress,
-          child: Opacity(opacity: t.progress, child: t.targetSpreadWidget),
-        ),
-      ],
-    );
-  },
+  transitionBuilder: (context, t) => Stack(
+    children: [
+      t.currentSpreadWidget,
+      Transform.scale(
+        scale: 0.85 + 0.15 * t.progress,
+        child: Opacity(opacity: t.progress, child: t.targetSpreadWidget),
+      ),
+    ],
+  ),
 );
 ```
 
----
+</details>
 
-## Tuning Memory & Rendering Performance
+<details>
+<summary><b>5. Memory & Render Cache Tuning</b></summary>
 
 ```dart
 PaperPdfViewer(
   source: const PaperPdfSource.asset('assets/large_manual.pdf'),
   cacheConfig: const PaperPdfCacheConfig(
-    maxMemoryBytes: 64 * 1024 * 1024, // 64 MB budget for low-end devices
+    maxMemoryBytes: 64 * 1024 * 1024, // 64 MB RAM budget
     thumbnailWidth: 220,
     maxRenderWidth: 2048,
     maxConcurrentRenders: 2,
@@ -280,40 +282,37 @@ PaperPdfViewer(
 );
 ```
 
+</details>
+
 ---
 
-## Running the Showcase Example
+## ⌨️ Keyboard, Mouse & Accessibility
 
-An offline-ready 8-page editorial PDF (`example/assets/sample_magazine.pdf`) with real searchable text, Table of Contents bookmarks, an internal page jump link, and an external link is bundled inside `example/`.
+- **Keyboard shortcuts (RTL-aware):** `ArrowLeft` / `ArrowRight`, `PageUp` / `PageDown`, `Space`, `Home` / `End`, `Ctrl/Cmd + +/-/0` zoom, `Ctrl/Cmd + F` search, `Esc` dismiss.
+- **Mouse / trackpad:** Wheel page turning, `Ctrl/Cmd + scroll` zoom, hover corner dog-ear peek cue.
+- **Accessibility:** Semantic labels, screen-reader page announcements, and automatic reduced-motion fallback.
+
+---
+
+## 🧪 Running the Example & Tests
+
+An offline-ready 8-page editorial PDF (`example/assets/sample_magazine.pdf`) with searchable text, Table of Contents bookmarks, an internal page link, and an external link is bundled in `example/`.
 
 ```bash
 cd example
 flutter run
 ```
 
----
+To run the package's unit and widget tests (no native PDFium required thanks to `FakePdfDocumentAdapter`):
 
-## Testing Without Native PDFium
-
-Inject a custom `PdfDocumentAdapter` via `PaperPdfSource.custom(...)` to write fast, deterministic unit and widget tests — see `test/helpers/fake_pdf_adapter.dart` in the repository.
-
----
-
-## Troubleshooting
-
-- **Web CORS errors:** Ensure the remote server sends `Access-Control-Allow-Origin` headers, or configure `corsProxyUrl` / `urlTransformer` on `PaperPdfSource.network`. See [doc/web_cors_and_wasm.md](https://github.com/govindtank/paper_pdf/blob/main/doc/web_cors_and_wasm.md).
-- **iOS / macOS build errors:** Confirm deployment targets are set to **iOS 15.0+** and **macOS 12.0+** in your app's `Podfile` / Xcode settings (required by `pdfrx` / PDFium).
-- **Password-protected PDFs:** `PaperPdfViewer` automatically shows a password prompt and supports retries. Override it with `passwordBuilder` for custom styling.
-
-## ☕ Support & Donations
-
-If `paper_pdf` saves you time or powers your application, consider supporting ongoing development:
-
-* **Buy Me A Coffee:** [buymeacoffee.com/govindtanko](https://buymeacoffee.com/govindtanko)
-* **GitHub Sponsors:** [github.com/sponsors/govindtank](https://github.com/govindtank)
+```bash
+flutter test
+```
 
 ---
 
-## License
+## 🤝 Contributing & License
 
-MIT License — see [LICENSE](https://github.com/govindtank/paper_pdf/blob/main/LICENSE).
+Issues and pull requests are welcome on [GitHub](https://github.com/govindtank/paper_pdf).
+
+Released under the [MIT License](https://github.com/govindtank/paper_pdf/blob/main/LICENSE) © 2026 Govind Tank.

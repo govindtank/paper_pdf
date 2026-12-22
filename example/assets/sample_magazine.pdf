@@ -21,7 +21,7 @@ q 0.22 0.34 0.56 rg 56 260 483 280 re f Q
 q 0.36 0.52 0.80 rg 86 290 423 220 re f Q
 BT /F2 40 Tf 1 1 1 rg 64 642 Td (PAPER PDF) Tj ET
 BT /F1 18 Tf 0.78 0.84 0.94 rg 64 604 Td (Interactive Page Curl & Reading Engine) Tj ET
-BT /F1 11 Tf 0.78 0.84 0.94 rg 56 48 Td (Issue 01  ?  Flutter Showcase) Tj ET
+BT /F1 11 Tf 0.78 0.84 0.94 rg 56 48 Td (Issue 01  |  Flutter Showcase) Tj ET
 BT /F2 11 Tf 0.78 0.84 0.94 rg 509 48 Td (1 / 8) Tj ET
 endstream
 endobj
@@ -39,7 +39,7 @@ BT /F1 15 Tf 0.14 0.16 0.20 rg 56 598 Td (shadows, specular sheen, and reverse-p
 BT /F1 15 Tf 0.14 0.16 0.20 rg 56 574 Td (across single and spread layouts.) Tj ET
 q 0.92 0.93 0.96 rg 56 300 483 240 re f Q
 q 0.28 0.43 0.92 rg 56 300 10 240 re f Q
-BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight ? Page 2 of 8) Tj ET
+BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight - Page 2 of 8) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 468 Td (Drag any page corner horizontally to feel the live curl physics.) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 442 Td (Try double-tap zoom, RTL mode, Sepia/Dark filters, and Search.) Tj ET
 BT /F1 13 Tf 0.38 0.41 0.48 rg 84 410 Td (Searchable keyword: curl-physics) Tj ET
@@ -61,7 +61,7 @@ BT /F1 15 Tf 0.14 0.16 0.20 rg 56 598 Td (with dynamic lighting ramps and true f
 BT /F1 15 Tf 0.14 0.16 0.20 rg 56 574 Td (swapping at 90 degrees.) Tj ET
 q 0.92 0.93 0.96 rg 56 300 483 240 re f Q
 q 0.28 0.43 0.92 rg 56 300 10 240 re f Q
-BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight ? Page 3 of 8) Tj ET
+BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight - Page 3 of 8) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 468 Td (Drag any page corner horizontally to feel the live curl physics.) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 442 Td (Try double-tap zoom, RTL mode, Sepia/Dark filters, and Search.) Tj ET
 BT /F1 13 Tf 0.38 0.41 0.48 rg 84 410 Td (Searchable keyword: spine-hinge) Tj ET
@@ -83,7 +83,7 @@ BT /F1 15 Tf 0.14 0.16 0.20 rg 56 598 Td (responsive layouts while keeping the c
 BT /F1 15 Tf 0.14 0.16 0.20 rg 56 574 Td (preserving reading position.) Tj ET
 q 0.92 0.93 0.96 rg 56 300 483 240 re f Q
 q 0.28 0.43 0.92 rg 56 300 10 240 re f Q
-BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight ? Page 4 of 8) Tj ET
+BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight - Page 4 of 8) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 468 Td (Drag any page corner horizontally to feel the live curl physics.) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 442 Td (Try double-tap zoom, RTL mode, Sepia/Dark filters, and Search.) Tj ET
 BT /F1 13 Tf 0.38 0.41 0.48 rg 84 410 Td (Searchable keyword: double-spread) Tj ET
@@ -105,7 +105,7 @@ BT /F1 15 Tf 0.14 0.16 0.20 rg 56 598 Td (Hebrew, Persian, and manga, plus keybo
 BT /F1 15 Tf 0.14 0.16 0.20 rg 56 574 Td (semantics, and reduced motion.) Tj ET
 q 0.92 0.93 0.96 rg 56 300 483 240 re f Q
 q 0.28 0.43 0.92 rg 56 300 10 240 re f Q
-BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight ? Page 5 of 8) Tj ET
+BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight - Page 5 of 8) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 468 Td (Drag any page corner horizontally to feel the live curl physics.) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 442 Td (Try double-tap zoom, RTL mode, Sepia/Dark filters, and Search.) Tj ET
 BT /F1 13 Tf 0.38 0.41 0.48 rg 84 410 Td (Searchable keyword: accessibility) Tj ET
@@ -127,7 +127,7 @@ BT /F1 15 Tf 0.14 0.16 0.20 rg 56 598 Td (mid-frame disposed image crashes durin
 BT /F1 15 Tf 0.14 0.16 0.20 rg 56 574 Td (high-DPI zooming.) Tj ET
 q 0.92 0.93 0.96 rg 56 300 483 240 re f Q
 q 0.28 0.43 0.92 rg 56 300 10 240 re f Q
-BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight ? Page 6 of 8) Tj ET
+BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight - Page 6 of 8) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 468 Td (Drag any page corner horizontally to feel the live curl physics.) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 442 Td (Try double-tap zoom, RTL mode, Sepia/Dark filters, and Search.) Tj ET
 BT /F1 13 Tf 0.38 0.41 0.48 rg 84 410 Td (Searchable keyword: ref-counted) Tj ET
@@ -149,7 +149,7 @@ BT /F1 15 Tf 0.14 0.16 0.20 rg 56 598 Td (the cover or an external link to pub.d
 BT /F1 15 Tf 0.14 0.16 0.20 rg 56 574 Td (any keyword above.) Tj ET
 q 0.92 0.93 0.96 rg 56 300 483 240 re f Q
 q 0.28 0.43 0.92 rg 56 300 10 240 re f Q
-BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight ? Page 7 of 8) Tj ET
+BT /F2 16 Tf 0.28 0.43 0.92 rg 84 500 Td (Feature Highlight - Page 7 of 8) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 468 Td (Drag any page corner horizontally to feel the live curl physics.) Tj ET
 BT /F1 13 Tf 0.14 0.16 0.20 rg 84 442 Td (Try double-tap zoom, RTL mode, Sepia/Dark filters, and Search.) Tj ET
 BT /F1 13 Tf 0.38 0.41 0.48 rg 84 410 Td (Searchable keyword: bookmarks) Tj ET
@@ -178,8 +178,8 @@ q 0.42 0.62 0.98 rg 56 732 483 6 re f Q
 q 0.22 0.34 0.56 rg 56 260 483 280 re f Q
 q 0.36 0.52 0.80 rg 86 290 423 220 re f Q
 BT /F2 40 Tf 1 1 1 rg 64 642 Td (Back Cover) Tj ET
-BT /F1 18 Tf 0.78 0.84 0.94 rg 64 604 Td (Built with paper_pdf ? pure Dart/Flutter UI powered by PDFium across Android, iOS, macOS, Windows, Linux, and Web \(WASM\).) Tj ET
-BT /F1 11 Tf 0.78 0.84 0.94 rg 56 48 Td (MIT License  ?  Ready for pub.dev) Tj ET
+BT /F1 18 Tf 0.78 0.84 0.94 rg 64 604 Td (Built with paper_pdf - pure Dart/Flutter UI powered by PDFium across Android, iOS, macOS, Windows, Linux, and Web \(WASM\).) Tj ET
+BT /F1 11 Tf 0.78 0.84 0.94 rg 56 48 Td (MIT License  |  Ready for pub.dev) Tj ET
 BT /F2 11 Tf 0.78 0.84 0.94 rg 509 48 Td (8 / 8) Tj ET
 endstream
 endobj

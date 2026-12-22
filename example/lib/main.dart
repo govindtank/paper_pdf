@@ -217,7 +217,7 @@ class _ShowcaseHomePageState extends State<ShowcaseHomePage> {
         theme: _activeTheme,
         showDefaultControls: !_headlessMode,
         toolbarConfig: const PaperPdfToolbarConfig(
-          title: 'paper_pdf Editorial Issue #1',
+          title: 'paper_pdf',
           autoHideDelay: null,
         ),
         onLinkTap: (link) {

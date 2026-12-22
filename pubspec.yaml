@@ -12,6 +12,14 @@ topics:
   - flipbook
   - ebook
 
+screenshots:
+  - description: "Interactive physics-based page curl animation with cast shadow and paper sheen"
+    path: doc/screenshots/page_curl_mid.png
+  - description: "Live Reading Experience sheet switching animations, spreads, RTL, and filters"
+    path: doc/screenshots/settings_sheet.png
+  - description: "Dark Invert reading filter paired with the lazy filmstrip thumbnail scrubber"
+    path: doc/screenshots/dark_thumbnails.png
+
 environment:
   sdk: ">=3.9.0 <4.0.0"
   flutter: ">=3.35.1"
