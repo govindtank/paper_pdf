@@ -1,6 +1,6 @@
 name: paper_pdf
 description: "A production-grade Flutter PDF viewer with interactive physics-based page curl, 3D book flip, spread layouts, RTL support, search, and deep customization."
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/govindtank/paper_pdf
 repository: https://github.com/govindtank/paper_pdf
 issue_tracker: https://github.com/govindtank/paper_pdf/issues
@@ -17,7 +17,7 @@ screenshots:
     path: doc/screenshots/page_curl_mid.png
   - description: "Live Reading Experience sheet switching animations, spreads, RTL, and filters"
     path: doc/screenshots/settings_sheet.png
-  - description: "Dark Invert reading filter paired with the lazy filmstrip thumbnail scrubber"
+  - description: "Clean page view paired with the lazy filmstrip thumbnail scrubber"
     path: doc/screenshots/dark_thumbnails.png
 
 environment:
@@ -28,7 +28,7 @@ dependencies:
   flutter:
     sdk: flutter
   meta: ^1.16.0
-  pdfrx: ^2.2.24
+  pdfrx: ">=2.2.24 <4.0.0"
 
 dev_dependencies:
   flutter_test:

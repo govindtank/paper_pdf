@@ -5,10 +5,12 @@
 **A modern, physics-driven Flutter PDF viewer with realistic page curl, 3D book flip, adaptive spreads, RTL support, and zero-crash memory safety.**
 
 [![pub package](https://img.shields.io/pub/v/paper_pdf.svg?color=4C6EF5&style=flat-square)](https://pub.dev/packages/paper_pdf)
+[![pub points](https://img.shields.io/pub/points/paper_pdf?style=flat-square&color=00B0FF)](https://pub.dev/packages/paper_pdf/score)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20on%20Web-00B4D8?style=flat-square&logo=googlechrome&logoColor=white)](https://govindtank.github.io/paper_pdf/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2EC4B6.svg?style=flat-square)](https://github.com/govindtank/paper_pdf/blob/main/LICENSE)
 [![Platforms](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Web-5C6BC0?style=flat-square)](https://pub.dev/packages/paper_pdf)
-[![GitHub Stars](https://img.shields.io/github/stars/govindtank/paper_pdf?style=flat-square&color=FFB703)](https://github.com/govindtank/paper_pdf/stargazers)
+[![Buy Me A Coffee](https://img.shields.io/badge/Donate-Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/govindtanko)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/govindtank)
 
 [**🚀 Live Demo**](https://govindtank.github.io/paper_pdf/) · [**✨ Features**](#-highlights) · [**📦 Quick Start**](#-quick-start) · [**🎨 Customization**](#-customization) · [**🌐 Web & CORS**](https://github.com/govindtank/paper_pdf/blob/main/doc/web_cors_and_wasm.md)
 
@@ -26,7 +28,7 @@
       <th align="center">Interactive Page Curl</th>
       <th align="center">Mid-Fold Shading & Sheen</th>
       <th align="center">Live Reading Studio</th>
-      <th align="center">Dark Invert & Thumbnails</th>
+      <th align="center">Page View & Thumbnails</th>
     </tr>
     <tr>
       <td align="center">
@@ -39,7 +41,7 @@
         <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/settings_sheet.png" width="200" alt="Live Reading Experience settings sheet" />
       </td>
       <td align="center">
-        <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/dark_thumbnails.png" width="200" alt="Dark Invert reading filter with thumbnail strip" />
+        <img src="https://raw.githubusercontent.com/govindtank/paper_pdf/main/doc/screenshots/dark_thumbnails.png" width="200" alt="Clean page view with lazy filmstrip thumbnail scrubber" />
       </td>
     </tr>
   </table>
@@ -81,7 +83,7 @@ Built on [`pdfrx`](https://pub.dev/packages/pdfrx) (**PDFium**) behind an abstra
 
 ```yaml
 dependencies:
-  paper_pdf: ^1.0.0
+  paper_pdf: ^1.0.1
 ```
 
 ```bash
@@ -308,6 +310,22 @@ To run the package's unit and widget tests (no native PDFium required thanks to 
 ```bash
 flutter test
 ```
+
+---
+
+## ☕ Support & Sponsor
+
+If `paper_pdf` saves you time or powers your app, consider supporting ongoing development:
+
+<div align="center">
+  <a href="https://buymeacoffee.com/govindtanko">
+    <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support%20Development-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me A Coffee" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/sponsors/govindtank">
+    <img src="https://img.shields.io/badge/GitHub%20Sponsors-Become%20a%20Sponsor-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors" />
+  </a>
+</div>
 
 ---
 

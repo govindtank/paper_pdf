@@ -19,7 +19,7 @@ Future<PdfDocumentAdapter> openWithPdfrx(
     return source.loader();
   }
 
-  await pdfrxFlutterInitialize(dismissPdfiumWasmWarnings: true);
+  await pdfrxFlutterInitialize();
 
   var providedPasswordOnce = false;
   FutureOr<String?> passwordProvider() {
@@ -89,7 +89,7 @@ Future<PdfDocumentAdapter> openWithPdfrx(
                 },
         );
       case CustomPaperPdfSource():
-        return source.loader();
+        return await source.loader();
     }
 
     return PdfrxDocumentAdapter(

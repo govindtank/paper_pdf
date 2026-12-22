@@ -1,3 +1,10 @@
+## 1.0.1
+
+- Expanded `pdfrx` dependency constraint to `">=2.2.24 <4.0.0"` and removed deprecated `dismissPdfiumWasmWarnings` argument for full `pdfrx` 2.x & 3.x compatibility.
+- Fixed `return await source.loader();` lint warning inside `try` block in `pdfrx_adapter.dart` for improved pub.dev static analysis score.
+- Upgraded README with modern layout, mobile-framed screenshots & animated page-curl GIF, live GitHub Pages demo link, and Support/Donation badges.
+- Fixed Latin-1 em-dash rendering in the bundled example `sample_magazine.pdf` and shortened the example toolbar title to avoid truncation on narrow screens.
+
 ## 1.0.0
 
 - Initial stable release of `paper_pdf`.
